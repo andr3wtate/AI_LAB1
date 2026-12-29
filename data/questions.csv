@@ -1,0 +1,31 @@
+id,type,question,gold,source
+L01,local,When is a volatile default such as CURRENT_TIMESTAMP evaluated for a new row?,5.2,
+L02,local,How does GENERATED ALWAYS differ from BY DEFAULT when an INSERT supplies an explicit identity value?,5.3,
+L03,local,Can the expression for a stored generated column refer to another generated column?,5.4,
+L04,local,Why can a CHECK expression that evaluates to NULL still let a row through?,5.5.1,
+L05,local,How can I prevent two NULL entries from being treated as distinct by a unique constraint?,5.5.3,
+L06,local,How does ON DELETE RESTRICT differ from NO ACTION when deleting a referenced row?,5.5.5,
+L07,local,Why is ctid unreliable as a permanent row identifier after an update or VACUUM FULL?,5.6,
+L08,local,How can I supply a conversion expression when ALTER COLUMN TYPE cannot cast old values automatically?,5.7.6,
+L09,local,Which schema receives a new unqualified table when several schemas are listed in search_path?,5.10.3,
+L10,local,Can PostgreSQL prune partitions during execution when parameter values were unknown at planning time?,5.12.4,
+H01,hierarchical,Which section groups the rules for rejecting invalid prices and missing values as well as preventing duplicate product codes?,5.5,
+H02,hierarchical,Where are the integrity rules for identifying a row by its primary key and linking other tables to it with foreign keys covered together?,5.5,
+H03,hierarchical,Which part of the manual covers changing a populated table by adding a column and removing a constraint without recreating the table?,5.7,
+H04,hierarchical,Where can I find the full set of ALTER TABLE operations for renaming a column and changing its default and data type?,5.7,
+H05,hierarchical,Which section covers the organization of objects into namespaces including how to create a schema and control access to it?,5.10,
+H06,hierarchical,Where are the public schema and the search path for resolving unqualified names explained together?,5.10,
+H07,hierarchical,Where can I study table inheritance including both how a parent query includes children and the caveats about unique indexes on descendants?,5.11,
+H08,hierarchical,Which section compares ways of splitting one large table into partitions and explains pruning and constraint exclusion?,5.12,
+H09,hierarchical,Which section groups the declarative partition setup example with guidance on maintaining partitions and restrictions on partitioned tables?,5.12.2,
+H10,hierarchical,Where is the entire inheritance-based partitioning approach described from trigger-based row routing through maintenance and caveats?,5.12.3,
+X01,cross-reference,The introduction to table creation points to a separate guide for changing a table that already exists. Where is that guide?,5.7,5.1
+X02,cross-reference,The instructions for dropping a column mention CASCADE. Where is the general mechanism for tracking and removing dependent objects explained?,5.15,5.7.2
+X03,cross-reference,The discussion of row security contrasts policies with the ordinary GRANT system. Where are those object permissions explained?,5.8,5.9
+X04,cross-reference,The schema privileges discussion suggests revoking CREATE on public. Where does it describe secure ways to organize schemas for multiple users?,5.10.6,5.10.4
+X05,cross-reference,The inheritance chapter says policies on a parent affect which child rows are visible. Where can I read about defining those row-level policies?,5.9,5.11
+X06,cross-reference,The declarative partitioning description allows a remote table as a partition. Which linked section explains the foreign data wrapper and server behind such a table?,5.13,5.12.2
+X07,cross-reference,The limitations of declarative partitions mention exceptions to normal parent and child behavior. Where are the general rules for table inheritance defined?,5.11,5.12.2.3
+X08,cross-reference,The warnings about manual partitioning point elsewhere for why indexes and foreign keys do not span inheritance children. Where are these caveats detailed?,5.11.1,5.12.3.3
+X09,cross-reference,The dependency tracking example refers back to orders referencing products. Where is the original foreign key relationship defined?,5.5.5,5.15
+X10,cross-reference,The description of tableoid refers to splitting one logical table into partitions. Which linked section introduces this technique?,5.12,5.6

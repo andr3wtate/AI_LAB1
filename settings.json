@@ -1,0 +1,12 @@
+{
+  "model": "Xenova/multilingual-e5-small",
+  "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "chunk_tokens": 256,
+  "overlap": 32,
+  "max_chunks": 4,
+  "decay": 0.5,
+  "candidate_sections": 15,
+  "min_children": 2,
+  "coverage": 0.5,
+  "parent_bonus": 0.3
+}
