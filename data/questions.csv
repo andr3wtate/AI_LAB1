@@ -1,5 +1,5 @@
 id,type,question,gold,source
-L01,local,When is a volatile default such as CURRENT_TIMESTAMP evaluated for a new row?,5.2,
+L01,local,When is a default expression such as CURRENT_TIMESTAMP evaluated for a new row?,5.2,
 L02,local,How does GENERATED ALWAYS differ from BY DEFAULT when an INSERT supplies an explicit identity value?,5.3,
 L03,local,Can the expression for a stored generated column refer to another generated column?,5.4,
 L04,local,Why can a CHECK expression that evaluates to NULL still let a row through?,5.5.1,
