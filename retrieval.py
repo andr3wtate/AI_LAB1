@@ -80,17 +80,19 @@ def lift(scores, children, query, cfg):
     return result
 
 
-def rank(method, chunks, similarities, children, query, cfg):
+def score_sections(method, chunks, similarities, children, query, cfg):
+    """Return chunk scores by section, direct section scores and final scores."""
     grouped = defaultdict(list)
     for chunk, score in zip(chunks, similarities, strict=True):
         for sid in chunk.sections:
             grouped[sid].append(float(score))
     if method == "baseline":
-        return ranked({sid: max(values) for sid, values in grouped.items()})
+        scores = {sid: max(values) for sid, values in grouped.items()}
+        return grouped, scores, scores
     if method != "structure":
         raise ValueError(method)
     scores = {}
     for sid, values in grouped.items():
         best = sorted(values, reverse=True)[:cfg["max_chunks"]]
         scores[sid] = sum(v * cfg["decay"] ** i for i, v in enumerate(best))
-    return ranked(lift(scores, children, query, cfg))
+    return grouped, scores, lift(scores, children, query, cfg)

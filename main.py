@@ -10,7 +10,7 @@ from statistics import mean
 import numpy as np
 
 from encoder import CACHE, Encoder
-from retrieval import chunk_documents, rank, tree
+from retrieval import chunk_documents, ranked, score_sections, tree
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
@@ -85,7 +85,9 @@ def evaluate(questions, search):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--query", help="Run a single search without modifying the report")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--explain", help="Inspect scores for a test question ID, e.g. L08")
+    mode.add_argument("--query", help="Run a single search without modifying the report")
     parser.add_argument("--rebuild", action="store_true", help="Recompute all passage embeddings")
     args = parser.parse_args()
     cfg = json.loads((ROOT / "settings.json").read_text(encoding="utf-8"))
@@ -96,12 +98,31 @@ def main():
     chunks = chunk_documents(sections, encoder.tokens, cfg)
     indexes = {m: index(m, chunks[m], encoder, args.rebuild) for m in METHODS}
 
-    def search(query):
+    def search(query, explain=False):
         vector = encoder.vector(encoder.tokens(query), "query:")
-        return {m: rank(m, chunks[m], indexes[m] @ vector, children, query, cfg)[:10]
-                for m in METHODS}
+        rankings = {}
+        for m in METHODS:
+            grouped, direct, final = score_sections(
+                m, chunks[m], indexes[m] @ vector, children, query, cfg
+            )
+            ids = ranked(final)
+            rankings[m] = ids[:10]
+            if explain:
+                print(f"\n{m}\nrank  section    chunks    best   direct    final")
+                for i, sid in enumerate(ids, 1):
+                    values = grouped[sid]
+                    print(f"{i:4}  {sid:10} {len(values):5}  {max(values):7.4f}"
+                          f"  {direct[sid]:7.4f}  {final[sid]:7.4f}  {sections[sid]['title']}")
+        return rankings
 
-    if args.query:
+    if args.explain:
+        questions = {q["id"]: q for q in load_questions(sections, children)}
+        if args.explain not in questions:
+            parser.error(f"Unknown question ID: {args.explain}")
+        row = questions[args.explain]
+        print(row["question"], "Gold:", row["gold"])
+        search(row["question"], explain=True)
+    elif args.query:
         for method, ids in search(args.query).items():
             print(f"\n{method}")
             for i, sid in enumerate(ids, 1):
