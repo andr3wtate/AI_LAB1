@@ -20,7 +20,6 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python main.py
-python -m unittest -v
 ```
 
 При первом запуске нужен интернет для загрузки токенизатора и весов модели
